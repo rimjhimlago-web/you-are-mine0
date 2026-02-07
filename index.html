@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Kavya</title>
+
+<style>
+body{
+  margin:0;
+  background:#ffdde1;
+  font-family:Georgia, serif;
+  text-align:center;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  padding:60px 20px;
+}
+
+.show{display:block;}
+
+h1{font-size:40px;}
+p{font-size:22px;line-height:1.6;}
+
+button{
+  padding:12px 30px;
+  font-size:20px;
+  border:none;
+  border-radius:25px;
+  margin:10px;
+}
+
+#yes{background:#4caf50;color:white;}
+#no{background:#f44336;color:white;position:absolute;}
+
+.next{
+  background:white;
+  color:#e91e63;
+  margin-top:30px;
+}
+
+.rose{
+  position:fixed;
+  top:-30px;
+  font-size:30px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+<div id="p0" class="page show">
+  <h1>Kavya 🌹</h1>
+  <p>Will you accept this rose?</p>
+  <button id="yes" onclick="start()">YES</button>
+  <button id="no" onmouseover="run()">NO</button>
+</div>
+
+<script>
+function run(){
+  no.style.left=Math.random()*80+"vw";
+  no.style.top=Math.random()*70+"vh";
+}
+</script>
+
+<script>
+const text=[
+"You feel calm and steady.",
+"Your presence feels genuine.",
+"You don’t try too hard.",
+"And that feels rare.",
+"You feel honest.",
+"You feel real."
+];
+
+function start(){
+  p0.classList.remove("show");
+
+  for(let i=1;i<=5;i++){
+    let d=document.createElement("div");
+    d.className="page";
+    d.id="p"+i;
+    d.innerHTML=`
+      <h1>For Kavya 🌹</h1>
+      <p>${text.join("<br>")}</p>
+      ${i<5?'<button class="next" onclick="next('+i+')">Next</button>':'<p>— from Daksh</p>'}
+    `;
+    document.body.appendChild(d);
+  }
+  p1.classList.add("show");
+  rain();
+}
+
+function next(i){
+  document.getElementById("p"+i).classList.remove("show");
+  document.getElementById("p"+(i+1)).classList.add("show");
+}
+
+function rain(){
+  setInterval(()=>{
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),5000);
+  },400);
+}
+</script>
+
+</body>
+</html>
